@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Details - College Application Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">📚 College Tracker</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="colleges.html">Colleges</a>
+        <a href="deadlines.html">Deadlines</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="colleges.html" class="back-link">← Back to Colleges</a>
+
+      <div class="college-detail">
+        <div class="college-header">
+          <h1 id="college-name">College Name</h1>
+          <div class="college-info">📍 <span id="college-location">Location</span></div>
+          <div class="college-info">🌐 <a id="college-website" href="#" target="_blank">Website</a></div>
+          <div class="college-info" id="application-count" style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-gray);"></div>
+        </div>
+      </div>
+
+      <!-- ADMISSIONS INFO SECTION -->
+      <div id="admissions-section" class="section" style="display: none;">
+        <h2>Admissions Information</h2>
+        <div id="admissions-info"></div>
+      </div>
+
+      <!-- APPLICATION DEADLINES SECTION -->
+      <div id="deadlines-section" class="section" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <h2>Application Deadlines</h2>
+          <button id="edit-deadline-btn" class="btn btn-secondary btn-small">Edit Deadlines</button>
+        </div>
+        <div id="deadlines-container"></div>
+      </div>
+
+      <!-- REQUIREMENTS SECTION -->
+      <div id="requirements-section" class="section" style="display: none;">
+        <h2>Application Requirements</h2>
+        <div id="requirements-container" class="checklist"></div>
+      </div>
+
+      <!-- TESTING POLICY SECTION -->
+      <div id="testing-section" class="section" style="display: none;">
+        <h2>Testing Policy</h2>
+        <div id="testing-info"></div>
+      </div>
+
+      <!-- ESSAYS SECTION -->
+      <div id="essays-section" class="section" style="display: none;">
+        <h2>Supplemental Essays</h2>
+        <div id="essays-info"></div>
+      </div>
+
+      <!-- SCHOOL-SPECIFIC PROGRAMS SECTION -->
+      <div id="programs-section" class="section" style="display: none;">
+        <h2>School-Specific Programs</h2>
+        <div id="programs-info"></div>
+      </div>
+
+      <!-- SPECIAL FEATURES SECTION -->
+      <div id="features-section" class="section" style="display: none;">
+        <h2>Special Features</h2>
+        <div id="features-info"></div>
+      </div>
+
+      <!-- FINANCIAL AID SECTION -->
+      <div id="financial-section" class="section" style="display: none;">
+        <h2>Financial Aid</h2>
+        <div id="financial-info"></div>
+      </div>
+
+      <!-- SCHOLARSHIP INFO SECTION -->
+      <div id="scholarship-section" class="section" style="display: none;">
+        <h2>Scholarships</h2>
+        <div id="scholarship-info"></div>
+      </div>
+
+      <!-- NOTES SECTION -->
+      <div class="section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <h2>Your Notes & Status</h2>
+          <button id="edit-notes-btn" class="btn btn-secondary btn-small">Edit</button>
+        </div>
+        <div id="notes-display" class="notes-display empty">
+          No notes yet. Click "Edit" to add some.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- DEADLINE EDITING MODAL -->
+  <div id="deadline-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Deadlines</h2>
+      </div>
+      <form id="deadline-form"></form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeDeadlineModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES EDITING MODAL -->
+  <div id="notes-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Notes & Status</h2>
+      </div>
+      <div class="form-group">
+        <label for="status-select">Application Status</label>
+        <select id="status-select">
+          <option value="not-started">Not Started</option>
+          <option value="in-progress">In Progress</option>
+          <option value="submitted">Submitted</option>
+          <option value="accepted">Accepted</option>
+          <option value="rejected">Rejected</option>
+          <option value="waitlisted">Waitlisted</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="notes-textarea">Your Notes</label>
+        <textarea id="notes-textarea" class="notes-edit" placeholder="Add any notes about this college..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('notes-modal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveNotes()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initializeCollegePage);
+  </script>
+</body>
+</html>
